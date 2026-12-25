@@ -10,6 +10,7 @@ Claude Code のスキル置き場。MCPHub から配布する。
 | [issue-plan](skills/issue-plan/SKILL.md) | ロードマップ、スプリントの区切りの対話、コードの定期点検 |
 | [project-scan](skills/project-scan/SKILL.md) | リファクタリングしたほうがよい箇所を洗い出して報告する(`/project-scan`)。コードの変更も起票もしない。ISSUE のフローとは関係なく単体で動く |
 | [troubleshoot](skills/troubleshoot/SKILL.md) | 原因を突き止めてから直す。issue-refine と issue-implement からも使う |
+| [project-explain](skills/project-explain/SKILL.md) | プロジェクトの目的・構成・処理の流れ・動かし方を、コードを読んで説明する。一部の機能への質問にも答える。コードは変更しない |
 
 `project-moderate` と `issue-*` の3つはセットで、同じ skills ディレクトリに入れる(工程のスキルは `../project-moderate/` の共通ファイルを使う)。
 ほかのスキルは `skills/<名前>/` で完結している。手で入れるなら `~/.claude/skills/<名前>/` にコピーする。
