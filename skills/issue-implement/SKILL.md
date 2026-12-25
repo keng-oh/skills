@@ -145,7 +145,7 @@ CLAUDE.md のテスト・lint を実行し、結果を受け入れ条件ごと�
 
 1. レビューに合格したテストのコミットを、実装のブランチに入れる
    (`git -C .claude/worktrees/<N> cherry-pick <テストのコミット>`)
-2. 実装の worktree でテストを通しで実行し、出力を確かめる(verification-before-completion スキルがあればそれに従う)
+2. 実装の worktree でテストを通しで実行し、出力を最後まで読んで、失敗や警告が無いことを確かめる
 3. `$R/pr.md`
 4. `<N>-tests` と `<N>-run` の worktree と `<N>-tests` のブランチを消す(`<N>` の worktree は修正で使うので残す)
 
