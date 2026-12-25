@@ -71,7 +71,7 @@ grep -qxF '.claude/worktrees/' .git/info/exclude 2>/dev/null || echo '.claude/wo
 | 役割 | worktree | 手順書 | model |
 |---|---|---|---|
 | テスト作成 | `<N>-tests` | `$R/test-writer.md` | sonnet |
-| 実装 | `<N>` | `$R/implementer.md` | sonnet |
+| 実装 | `<N>` | `$R/implementer.md`(と `$I/references/design-principles.md`) | sonnet |
 
 **互いのファイルに触らない。** テスト作成はテストファイルだけ、実装はテスト以外だけを変える。
 実装の担当には、`<N>-tests` の worktree とブランチを開かないよう伝える。
@@ -126,7 +126,8 @@ CLAUDE.md のテスト・lint を実行し、結果を受け入れ条件ごと�
 評価は、実装とテストがそろった `<N>-run` の worktree で行う。
 各エージェントのプロンプト: `<N>-run` の worktree の絶対パス、ISSUE 番号、既定ブランチとの差分の取り方
 (`git -C <worktree> diff origin/<既定ブランチ>...HEAD`)、観点の手順書の絶対パス、
-`$R/evaluators/README.md` の絶対パス(判定の形)。model は sonnet、安全性だけ opus。
+`$R/evaluators/README.md` の絶対パス(判定の形)。設計・読みやすさの観点には、
+`$I/references/design-principles.md` の絶対パスも渡す。model は sonnet、安全性だけ opus。
 
 評価する人は**コードを直さない**。判定と根拠だけを返す。
 
