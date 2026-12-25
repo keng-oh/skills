@@ -1,5 +1,5 @@
 #!/bin/sh
-# issue スキルの前提が揃っているかを確認して一覧表示する。何も変更しない。
+# project-moderate スキルの前提が揃っているかを確認して一覧表示する。何も変更しない。
 #
 #   check.sh
 #
@@ -37,7 +37,7 @@ row OK "リポジトリ" "$REPO ($VISIBILITY)"
 
 # ---- Bot アカウント ----
 # 人間のコメントは「Bot 以外が書いたもの」で見分ける。Bot が人間と同じアカウントだと、
-# GitHub に書いた返事を拾えない(/issue での対話は使える)
+# GitHub に書いた返事を拾えない(/project-moderate での対話は使える)
 load_bot
 if [ "$BOT_LOGIN" = "$OWNER" ]; then
 	row WARN "Bot" "書き込みが $BOT_LOGIN(リポジトリの持ち主)と同じ。GitHub に書いた返事は拾えない。Bot の GH_TOKEN を渡すと使える"
@@ -65,7 +65,7 @@ done)
 [ -z "$old" ] || row NG "旧ラベル" "旧 issue-flow のラベルが残っている: $old(setup.sh migrate で付け替える)"
 
 # ---- 工程のスキル ----
-# issue-refine などはこのスキルと同じ skills ディレクトリに置く(共通のファイルを ../issue で参照するため)
+# issue-refine などはこのスキルと同じ skills ディレクトリに置く(共通のファイルを ../project-moderate で参照するため)
 skills=$(cd "$(dirname "$0")/../.." && pwd)
 lack=$(for k in issue-refine issue-implement issue-plan; do
 	[ -f "$skills/$k/SKILL.md" ] || printf '%s ' "$k"

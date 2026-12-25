@@ -32,7 +32,7 @@
 
 ## 返事を受けたとき
 
-`/issue` の対話で受けた返事も、GitHub に人間が書いた返事(queue.sh の `reply`)も同じに扱う。
+`/project-moderate` の対話で受けた返事も、GitHub に人間が書いた返事(queue.sh の `reply`)も同じに扱う。
 GitHub の返事は、Bot の最後の発言より後の人間のコメントを ISSUE と PR の両方から読む。
 
 | 今の状態 | 返事の中身 | すること |
@@ -63,4 +63,4 @@ PR は、修正待ちならそのまま使い、調査待ち・close・Backlog �
 - `flow:running`: Claude が作業を始めるときに付け、終わったら外す。付いているものに別の作業を起動しない
 - `flow:check`: Claude が自力で進められなくなったとき(同じ失敗の繰り返し、前回の作業が
   途中で止まった、状態が想定と違う)に付けて、何が起きたかをコメントする。
-  付いている間は `/issue run` が手を出さない。外すのは人間(`/issue` で「見た」と言えば Claude が外す)
+  付いている間は `/project-moderate run` が手を出さない。外すのは人間(`/project-moderate` で「見た」と言えば Claude が外す)

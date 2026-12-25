@@ -1,10 +1,10 @@
 #!/bin/sh
-# 次にやることを一覧する。何も変更しない。/issue と /issue run が使う。
+# 次にやることを一覧する。何も変更しない。/project-moderate と /project-moderate run が使う。
 #
 #   queue.sh
 #
 # 出力: 1行1件「種別<TAB>番号<TAB>優先度<TAB>タイトル」。種別の順、同じ種別内は優先度順。
-#   Claude が進めるもの(/issue run が起動する):
+#   Claude が進めるもの(/project-moderate run が起動する):
 #     reply      判断待ち・承認待ち・マージ待ちで、Bot の最後の発言より後に人間の
 #                コメント(ISSUE か PR)がある → 返事を読んで次の状態を決める
 #     fix        修正待ち                         → implement(却下理由を直す)

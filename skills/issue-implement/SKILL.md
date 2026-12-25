@@ -1,6 +1,6 @@
 ---
 name: issue-implement
-description: 承認済み(実装待ち)の GitHub ISSUE をテスト駆動で実装し、PR を出す。テスト作成と実装を並列で進め、観点ごとに並列で評価し、合格するまで直す。マージ待ちで却下された PR(修正待ち)の修正にも使う。「#12 を実装して」などで使う。/issue と /issue run からも呼ばれる。
+description: 承認済み(実装待ち)の GitHub ISSUE をテスト駆動で実装し、PR を出す。テスト作成と実装を並列で進め、観点ごとに並列で評価し、合格するまで直す。マージ待ちで却下された PR(修正待ち)の修正にも使う。「#12 を実装して」などで使う。/project-moderate と /project-moderate run からも呼ばれる。
 argument-hint: "<ISSUE番号>"
 ---
 
@@ -8,10 +8,10 @@ argument-hint: "<ISSUE番号>"
 
 ## 最初に
 
-`/issue` からでも単独でも動く。どちらでも、ISSUE の状態を自分で確かめてから進める。
+`/project-moderate` からでも単独でも動く。どちらでも、ISSUE の状態を自分で確かめてから進める。
 
-- 共通のファイルは issue スキルにある: `I=${CLAUDE_SKILL_DIR}/../issue`。
-  `$I/SKILL.md` が無ければ止まり、「issue スキルを同じ skills ディレクトリに入れてください」と伝える
+- 共通のファイルは project-moderate スキルにある: `I=${CLAUDE_SKILL_DIR}/../project-moderate`。
+  `$I/SKILL.md` が無ければ止まり、「project-moderate スキルを同じ skills ディレクトリに入れてください」と伝える
 - スクリプトは `S=$I/scripts`。対象リポジトリの中で `sh $S/<名前>.sh` で実行する
 - `$I/references/conventions.md` を読み、`sh $S/check.sh` を実行する(NG なら止まる)
 - このスキルの手順書は `R=${CLAUDE_SKILL_DIR}/references`。エージェントに渡すときは絶対パスにする
@@ -43,7 +43,7 @@ argument-hint: "<ISSUE番号>"
 - 実装待ちで blocked by が全部閉じている → 新規
 - 修正待ち → 修正。却下の理由(ISSUE と PR の最新の人間のコメント)を読む
 - それ以外 → **着手しない。** 承認前(調査待ち・判断待ち・承認待ち)のものを、頼まれても実装しない。
-  承認は人間が持つ遷移なので、状態を伝え、`/issue <N>` で承認まで進めるよう案内して終わる
+  承認は人間が持つ遷移なので、状態を伝え、`/project-moderate <N>` で承認まで進めるよう案内して終わる
 - 「未決事項」が残っている、「実装方針」が空 → 着手しない。理由を報告して終わる
 
 ## 2. worktree を用意する

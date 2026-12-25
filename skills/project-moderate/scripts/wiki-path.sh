@@ -6,7 +6,7 @@
 # 出力(タブ区切り1行): <方式> <ローカルのパス> <ページ URL の接頭辞>
 #   wiki  GitHub Wiki を clone/pull した作業コピー。書いたら commit して push する
 #   docs  リポジトリ内の docs/wiki/。通常のコミットとして扱う(push はしない)
-# どちらも使えなければ非0で終了する(/issue setup で初期化する)。
+# どちらも使えなければ非0で終了する(/project-moderate setup で初期化する)。
 set -eu
 . "$(dirname "$0")/lib.sh"
 
@@ -16,7 +16,7 @@ need_cmd git
 load_repo
 
 if wiki_reachable; then
-	dir=${XDG_CACHE_HOME:-$HOME/.cache}/issue/wiki/$REPO
+	dir=${XDG_CACHE_HOME:-$HOME/.cache}/project-moderate/wiki/$REPO
 	if [ -d "$dir/.git" ]; then
 		[ -z "$(git -C "$dir" status --porcelain)" ] ||
 			die "Wiki の作業コピーに未コミットの変更がある: $dir"
@@ -36,4 +36,4 @@ if [ -d "$top/docs/wiki" ]; then
 	exit 0
 fi
 
-die "Wiki も docs/wiki/ も使えない。/issue setup で初期化する"
+die "Wiki も docs/wiki/ も使えない。/project-moderate setup で初期化する"

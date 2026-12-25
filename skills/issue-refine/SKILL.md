@@ -1,6 +1,6 @@
 ---
 name: issue-refine
-description: GitHub ISSUE を実装の前に調べ、実装方針・テスト方針・評価観点を本文に書いて、判断待ちか承認待ちにする。判断待ちに人間が答えたら、その答えを本文に反映する。「#12 を調べて」「方針を決めて」などで使う。/issue と /issue run からも呼ばれる。
+description: GitHub ISSUE を実装の前に調べ、実装方針・テスト方針・評価観点を本文に書いて、判断待ちか承認待ちにする。判断待ちに人間が答えたら、その答えを本文に反映する。「#12 を調べて」「方針を決めて」などで使う。/project-moderate と /project-moderate run からも呼ばれる。
 argument-hint: "<ISSUE番号>"
 ---
 
@@ -8,10 +8,10 @@ argument-hint: "<ISSUE番号>"
 
 ## 最初に
 
-`/issue` からでも単独でも動く。どちらでも、ISSUE の状態を自分で確かめてから進める。
+`/project-moderate` からでも単独でも動く。どちらでも、ISSUE の状態を自分で確かめてから進める。
 
-- 共通のファイルは issue スキルにある: `I=${CLAUDE_SKILL_DIR}/../issue`。
-  `$I/SKILL.md` が無ければ止まり、「issue スキルを同じ skills ディレクトリに入れてください」と伝える
+- 共通のファイルは project-moderate スキルにある: `I=${CLAUDE_SKILL_DIR}/../project-moderate`。
+  `$I/SKILL.md` が無ければ止まり、「project-moderate スキルを同じ skills ディレクトリに入れてください」と伝える
 - スクリプトは `S=$I/scripts`。対象リポジトリの中で `sh $S/<名前>.sh` で実行する
 - `$I/references/conventions.md` を読み、`sh $S/check.sh` を実行する(NG なら止まる)
 - 引数: ISSUE 番号(`$ARGUMENTS`)。無ければ調査待ちの ISSUE を優先度順に見せて選んでもらう
@@ -48,7 +48,7 @@ argument-hint: "<ISSUE番号>"
       同じ選択肢を1行目「どれかを選んで返信してください」のコメントで示し、`set-status.sh <N> needs-decision`
     - 残っていない → 1行目「方針を確認して、よければ承認してください」で要約をコメントし、
       `set-status.sh <N> needs-approval`
-    - 対話中(`/issue <N>` でユーザーがいる)なら、判断が要る点はその場で `AskUserQuestion` で聞いてよい
+    - 対話中(`/project-moderate <N>` でユーザーがいる)なら、判断が要る点はその場で `AskUserQuestion` で聞いてよい
 11. 変更報告
 
 ## 回答の反映(判断待ちに人間が答えたとき)

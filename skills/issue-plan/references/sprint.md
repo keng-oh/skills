@@ -9,7 +9,7 @@
 
 ## 区切りの対話
 
-`/issue sprint`、または `/issue` で区切りの提案(queue.sh の `sprint-end`)に人間が乗ったとき。
+`/project-moderate sprint`、または `/project-moderate` で区切りの提案(queue.sh の `sprint-end`)に人間が乗ったとき。
 **1回の対話で、次の3つを順にやる。** 各段で人間の了承を取ってから次へ進む。
 
 ### 1. 振り返り

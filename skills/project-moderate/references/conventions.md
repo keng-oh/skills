@@ -1,6 +1,6 @@
 # 共通の決まり
 
-`/issue` のどの手順でも守ること。スクリプトは `$S`(SKILL.md 参照)にある。
+`/project-moderate` のどの手順でも守ること。スクリプトは `$S`(SKILL.md 参照)にある。
 
 ## 情報の置き場所
 
@@ -11,7 +11,7 @@
 | 再利用できる知見(コード構造、ハマりどころ、外部仕様) | Wiki のトピックページ |
 | テーマ単位の目的・完了の定義 | エピック ISSUE(`epic` ラベル) |
 | 個別タスクの受け入れ条件・方針・評価観点 | 個別 ISSUE の本文 |
-| 状態 | `status:*` ラベル(issue スキルの `references/states.md`) |
+| 状態 | `status:*` ラベル(project-moderate スキルの `references/states.md`) |
 | スプリントへの所属 | milestone |
 
 同じことを2か所に書かない。片方にはリンクだけ置く。Wiki の書き方は `references/wiki.md`(このスキルの中)。
@@ -36,7 +36,7 @@
 3. 本文は下のテンプレート。「背景・目的」と「受け入れ条件」を埋める
 4. `gh issue create --title ... --body-file ... --label <種別>,priority:<...> [--parent <エピック>]`
 5. 状態と milestone は下の「途中で見つけた課題」の振り分けに従う。
-   人間が `/issue` で頼んだものは、どのスプリントに入れるかを聞いてよい
+   人間が `/project-moderate` で頼んだものは、どのスプリントに入れるかを聞いてよい
 
 ### 本文テンプレート
 
@@ -75,7 +75,7 @@ refine や implement の途中で見つけた別の問題は、その場で直�
 | `size:S` で、今のスプリントで触っている範囲のもの | 今のスプリント・調査待ち |
 | それ以外 | Backlog(milestone なし) |
 
-今のスプリントに足したものは、次の `/issue` と `/issue run` の報告で「前回から増えたもの」として見せる。
+今のスプリントに足したものは、次の `/project-moderate` と `/project-moderate run` の報告で「前回から増えたもの」として見せる。
 
 ## 判断が要る点
 

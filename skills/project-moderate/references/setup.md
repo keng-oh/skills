@@ -16,7 +16,7 @@
 
 3. テスト・lint の実行方法を特定する(CLAUDE.md、Makefile、package.json、go.mod、CI の設定)。
    CLAUDE.md に無ければ追記案を**提案だけ**する(issue-implement がそれを使う)
-4. `check.sh` が OK になったことを示し、変更報告。Roadmap が無ければ `/issue roadmap` を勧める
+4. `check.sh` が OK になったことを示し、変更報告。Roadmap が無ければ `/project-moderate roadmap` を勧める
 
 `check.sh` は、工程のスキル(issue-refine / issue-implement / issue-plan)が同じ skills ディレクトリにあるかも確かめる。
 足りなければ入れてもらう(MCPHub から入れる場合も4つそろえる)
@@ -24,7 +24,7 @@
 ## Bot アカウント
 
 Claude の書き込みを人間と別のアカウントにすると、GitHub に人間が書いた返事を拾える。
-無くても `/issue` の対話だけで回せる。
+無くても `/project-moderate` の対話だけで回せる。
 
 1. Bot 用の GitHub アカウント(machine user)を作り、リポジトリに collaborator(Write)で招く
 2. Bot で fine-grained PAT を作る。対象リポジトリだけ、権限は Contents・Issues・Pull requests・

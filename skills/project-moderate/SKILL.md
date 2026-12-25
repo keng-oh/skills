@@ -1,11 +1,11 @@
 ---
-name: issue
-description: GitHub ISSUE を軸にした開発の入口。ロードマップ、スプリントの計画と区切り、起票、調査と方針、実装(テスト駆動で、テスト・実装・多観点の評価を並列で回す)、PR までを1つのコマンドで扱う。今の状態から次の一手を Claude が判断し、工程ごとのスキル(issue-refine / issue-implement / issue-plan)を呼ぶので、人間はどのスキルを呼ぶか考えなくてよい。`/issue` で「あなたの番」を確認、`/issue run` で自動で進める(`/loop /issue run` で定期実行)。
+name: project-moderate
+description: GitHub ISSUE を軸にした開発の入口。ロードマップ、スプリントの計画と区切り、起票、調査と方針、実装(テスト駆動で、テスト・実装・多観点の評価を並列で回す)、PR までを1つのコマンドで扱う。今の状態から次の一手を Claude が判断し、工程ごとのスキル(issue-refine / issue-implement / issue-plan)を呼ぶので、人間はどのスキルを呼ぶか考えなくてよい。`/project-moderate` で「あなたの番」を確認、`/project-moderate run` で自動で進める(`/loop /project-moderate run` で定期実行)。
 disable-model-invocation: true
 argument-hint: "[run | <ISSUE番号> | setup | roadmap | sprint | tidy | 起票したい内容]"
 ---
 
-# issue
+# project-moderate
 
 GitHub ISSUE を軸に開発を進める。人間の入口はこのコマンドだけ。
 Claude は状態を読んで次の一手を決め、工程のスキルを呼ぶか、手順書(`references/`)を読んで実行する。
@@ -23,7 +23,7 @@ Claude は状態を読んで次の一手を決め、工程のスキルを呼ぶ�
 - スキルのディレクトリ: `${CLAUDE_SKILL_DIR}`(以下 `$SKILL`)
 - スクリプト: `S=${CLAUDE_SKILL_DIR}/scripts`。すべて対象リポジトリの中で `sh $S/<名前>.sh` で実行する
 - 最初に `references/conventions.md` を読み、`sh $S/check.sh` を実行する。
-  NG があれば直さずに止まり、`/issue setup` を案内する(引数が `setup` のときを除く)
+  NG があれば直さずに止まり、`/project-moderate setup` を案内する(引数が `setup` のときを除く)
 
 ## 引数で振り分ける
 
@@ -55,7 +55,7 @@ Claude は状態を読んで次の一手を決め、工程のスキルを呼ぶ�
 「返事を受けたとき」に従って状態を進める。
 
 `reply`(GitHub に人間の返事がある)も同じ扱いで、ここで処理してよい。
-`refine` / `implement` / `fix` があれば、最後に「`/issue run` で進めますか」と聞く。
+`refine` / `implement` / `fix` があれば、最後に「`/project-moderate run` で進めますか」と聞く。
 
 何も無ければ「あなたの番はありません」と、Claude が進められるものの件数だけを1行で伝える。
 

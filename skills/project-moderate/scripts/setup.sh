@@ -1,5 +1,5 @@
 #!/bin/sh
-# 初期化処理。/issue setup からだけ呼ぶ。どれも何度実行しても安全。
+# 初期化処理。/project-moderate setup からだけ呼ぶ。どれも何度実行しても安全。
 #
 #   setup.sh labels           不足しているラベルだけ作る(既存ラベルには触れない)
 #   setup.sh migrate [--yes]  旧 issue-flow のラベルを新しい状態に付け替える。
