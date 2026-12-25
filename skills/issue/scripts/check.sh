@@ -64,6 +64,18 @@ old=$(issue_migrations | cut -d'|' -f1 | while IFS= read -r l; do
 done)
 [ -z "$old" ] || row NG "旧ラベル" "旧 issue-flow のラベルが残っている: $old(setup.sh migrate で付け替える)"
 
+# ---- 工程のスキル ----
+# issue-refine などはこのスキルと同じ skills ディレクトリに置く(共通のファイルを ../issue で参照するため)
+skills=$(cd "$(dirname "$0")/../.." && pwd)
+lack=$(for k in issue-refine issue-implement issue-plan; do
+	[ -f "$skills/$k/SKILL.md" ] || printf '%s ' "$k"
+done)
+if [ -z "$lack" ]; then
+	row OK "工程のスキル" "issue-refine / issue-implement / issue-plan"
+else
+	row NG "工程のスキル" "$skills に無い: $lack"
+fi
+
 # ---- Wiki ----
 top=$(repo_top)
 if wiki_reachable; then

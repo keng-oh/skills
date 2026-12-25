@@ -14,7 +14,7 @@
    - やらないこと
    - 技術方針・制約
    見直しのときは、変わる点だけを論点にする
-3. **Roadmap を書く**(`references/wiki.md`):
+3. **Roadmap を書く**(`$I/references/wiki.md`):
 
    ```markdown
    # Roadmap

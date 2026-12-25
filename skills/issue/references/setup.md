@@ -15,8 +15,11 @@
    | Wiki | 下の「Wiki」 |
 
 3. テスト・lint の実行方法を特定する(CLAUDE.md、Makefile、package.json、go.mod、CI の設定)。
-   CLAUDE.md に無ければ追記案を**提案だけ**する(implement と評価がそれを使う)
+   CLAUDE.md に無ければ追記案を**提案だけ**する(issue-implement がそれを使う)
 4. `check.sh` が OK になったことを示し、変更報告。Roadmap が無ければ `/issue roadmap` を勧める
+
+`check.sh` は、工程のスキル(issue-refine / issue-implement / issue-plan)が同じ skills ディレクトリにあるかも確かめる。
+足りなければ入れてもらう(MCPHub から入れる場合も4つそろえる)
 
 ## Bot アカウント
 

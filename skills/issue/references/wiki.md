@@ -16,8 +16,8 @@ sh $S/wiki-path.sh
 |---|---|
 | `Home` | 索引。全ページへのリンクと一行説明 |
 | `_Sidebar` | (wiki のみ)主要ページへのリンク |
-| `Roadmap` | `references/roadmap.md` |
-| `Sprints` | `references/sprint.md` |
+| `Roadmap` | issue-plan スキルの `references/roadmap.md` |
+| `Sprints` | issue-plan スキルの `references/sprint.md` |
 | トピック | `Architecture`、`Gotchas`、`Ext-<外部サービス>` など話題ごと |
 
 - ISSUE ごとのページは作らない。知見は話題で整理する

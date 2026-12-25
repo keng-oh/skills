@@ -22,18 +22,22 @@ Claude が進めるもの(`reply` / `fix` / `implement` / `refine`)が無けれ�
 
 ISSUE ごとに先に `gh issue edit <N> --add-label flow:running` してから、`Agent` で起動する。
 
-| 種別 | 手順書 | model |
+| 種別 | やらせること | model |
 |---|---|---|
-| `reply` | `references/states.md`「返事を受けたとき」 | opus |
-| `refine` | `references/refine.md` | opus |
-| `implement` / `fix` | `references/implement/README.md` | sonnet |
+| `reply` | `references/states.md`「返事を受けたとき」に従う | opus |
+| `refine` | `issue-refine` スキル | opus |
+| `implement` / `fix` | `issue-implement` スキル | sonnet |
 
-エージェントはこの会話の文脈を持たない。プロンプトに次をすべて含める:
+エージェントはこの会話の文脈を持たない。プロンプトに次をすべて含める
+(`<skills>` は `$SKILL` の親ディレクトリの絶対パス):
 
 ```text
 <リポジトリの絶対パス> のリポジトリで ISSUE #<N> を処理する。
-スキルのディレクトリは <$SKILL の絶対パス>、スクリプトは <$S の絶対パス>。
-まず <$SKILL>/references/conventions.md を読み、次に <手順書の絶対パス> に従う。
+Skill ツールで <issue-refine|issue-implement> を引数 <N> で呼び、その手順に従う。
+Skill ツールで呼べなければ <skills>/<スキル名>/SKILL.md を読み、文中の ${CLAUDE_SKILL_DIR} を
+<skills>/<スキル名> に読み替えて従う。
+(reply のときは: <skills>/issue/references/conventions.md と
+<skills>/issue/references/states.md の「返事を受けたとき」を読んで従う。スクリプトは <skills>/issue/scripts)
 
 自動実行中なので次を守る:
 - ユーザーは不在。AskUserQuestion は使わない。人間の判断が要るときは手順書どおり
@@ -60,7 +64,7 @@ ISSUE ごとに先に `gh issue edit <N> --add-label flow:running` してから�
 - 起動したもの・終わったもの(変更報告の表をつなげる)
 - あなたの番の件数(判断待ち・承認待ち・マージ待ち・見てほしいもの)。
   詳しくは `/issue` で見られると添える
-- スプリントで途中に足したもの(`references/sprint.md`「途中で見つけた課題」)
+- スプリントで途中に足したもの(`references/conventions.md`「途中で見つけた課題」)
 - `sprint-end` が出ていれば「区切りの対話を始められます(`/issue sprint`)」
 
 通知は送らない。人間は `/issue` を開いたときに見る。

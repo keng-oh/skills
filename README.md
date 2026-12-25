@@ -4,12 +4,14 @@ Claude Code のスキル置き場。MCPHub から配布する。
 
 | スキル | 内容 |
 |---|---|
-| [issue](skills/issue/SKILL.md) | GitHub ISSUE を軸にした開発の入口(`/issue`)。ロードマップ、スプリント、調査、実装と多観点の評価、PR まで |
-| [test-driven-development](skills/test-driven-development/SKILL.md) | 落ちるテストを先に書いてから実装する |
+| [issue](skills/issue/SKILL.md) | GitHub ISSUE を軸にした開発の入口(`/issue`)。状態を見て下の工程のスキルを呼ぶ。共通のスクリプトと規約もここ |
+| [issue-refine](skills/issue-refine/SKILL.md) | ISSUE を調べて方針・テスト方針・評価観点を書く |
+| [issue-implement](skills/issue-implement/SKILL.md) | 承認済みの ISSUE をテスト駆動で実装し、多観点で評価して PR を出す |
+| [issue-plan](skills/issue-plan/SKILL.md) | ロードマップ、スプリントの区切りの対話、コードの定期点検 |
 | [verification-before-completion](skills/verification-before-completion/SKILL.md) | 完了を言う前に、確かめるコマンドを実行する |
 | [systematic-debugging](skills/systematic-debugging/SKILL.md) | 原因を突き止めてから直す |
 
-各スキルは `skills/<名前>/` で完結している(ほかのディレクトリのファイルを参照しない)。
-手で入れるなら `~/.claude/skills/<名前>/` にコピーする。
+`issue-*` の4つはセットで、同じ skills ディレクトリに入れる(工程のスキルは `../issue/` の共通ファイルを使う)。
+ほかのスキルは `skills/<名前>/` で完結している。手で入れるなら `~/.claude/skills/<名前>/` にコピーする。
 
-汎用の3つは [obra/superpowers](https://github.com/obra/superpowers) の同名スキルの考え方を参考に、短く書き直したもの。
+issue-implement のテスト駆動と、汎用の2つは [obra/superpowers](https://github.com/obra/superpowers) のスキルの考え方を参考に、短く書き直したもの。

@@ -5,13 +5,13 @@
 
 | 状態 | ラベル | 誰の番 | 次に進める人 |
 |---|---|---|---|
-| Backlog | `status:backlog` | まだ誰でもない | 次の計画で選ぶ(`references/sprint.md`) |
-| 調査待ち | `status:needs-refine` | Claude | refine(`references/refine.md`) |
+| Backlog | `status:backlog` | まだ誰でもない | 次の計画で選ぶ(`issue-plan sprint`) |
+| 調査待ち | `status:needs-refine` | Claude | `issue-refine` |
 | 判断待ち | `status:needs-decision` | あなた | 案を選ぶ |
 | 承認待ち | `status:needs-approval` | あなた | 方針を承認する |
-| 実装待ち | `status:ready` | Claude | implement(`references/implement/README.md`) |
+| 実装待ち | `status:ready` | Claude | `issue-implement` |
 | マージ待ち | `status:needs-merge` | あなた | PR をマージする |
-| 修正待ち | `status:needs-fix` | Claude | implement(却下理由を直す) |
+| 修正待ち | `status:needs-fix` | Claude | `issue-implement`(却下理由を直す) |
 
 マージで ISSUE が close されたら終わり。レビュー待ちの状態は無い(評価は implement の中で行う)。
 
@@ -37,7 +37,7 @@ GitHub の返事は、Bot の最後の発言より後の人間のコメントを
 
 | 今の状態 | 返事の中身 | すること |
 |---|---|---|
-| 判断待ち | 案を選んだ | `references/refine.md`「回答の反映」 |
+| 判断待ち | 案を選んだ | `issue-refine` を呼ぶ(「回答の反映」) |
 | 判断待ち | 選んでいない・読み取れない | 何が足りないかを返信し、判断待ちのまま |
 | 承認待ち | 承認(「OK」「進めて」など、はっきり承認とわかるもの) | `set-status.sh <N> ready` |
 | 承認待ち | 直してほしい点がある | 指摘を本文に書き写し、`set-status.sh <N> needs-refine` |
@@ -48,8 +48,7 @@ GitHub の返事は、Bot の最後の発言より後の人間のコメントを
 
 ## 却下(マージ待ちで人間が受け入れなかったとき)
 
-理由で行き先を分ける。却下理由は ISSUE にそのまま書き写し、`references/sprint.md` の
-振り返りで集計する。
+理由で行き先を分ける。却下理由は ISSUE にそのまま書き写し、区切りの振り返り(`issue-plan sprint`)で集計する。
 
 | 理由 | 行き先 | 補足 |
 |---|---|---|
