@@ -124,5 +124,5 @@ refine や implement の途中で見つけた別の問題は、その場で直�
 | 対象 | 内容 | リンク |
 |---|---|---|
 | #123 | 起票(enhancement, priority:high, 調査待ち) | <URL> |
-| PR #130 | 作成(Closes #123)、評価 6 観点すべて合格 | <URL> |
+| PR #130 | 作成(Closes #123)、評価 5 観点すべて合格 | <URL> |
 ```

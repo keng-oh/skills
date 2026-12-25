@@ -1,6 +1,6 @@
 ---
 name: project-moderate
-description: GitHub ISSUE を軸にした開発の入口。ロードマップ、スプリントの計画と区切り、起票、調査と方針、実装(テスト駆動で、テスト・実装・多観点の評価を並列で回す)、PR までを1つのコマンドで扱う。今の状態から次の一手を Claude が判断し、工程ごとのスキル(issue-refine / issue-implement / issue-plan)を呼ぶので、人間はどのスキルを呼ぶか考えなくてよい。`/project-moderate` で「あなたの番」を確認、`/project-moderate run` で自動で進める(`/loop /project-moderate run` で定期実行)。
+description: GitHub ISSUE を軸にした開発の入口。ロードマップ、スプリントの計画と区切り、起票、調査と方針、実装(テストを先に書いてレビューし、実装・多観点の評価を並列で回す)、PR までを1つのコマンドで扱う。今の状態から次の一手を Claude が判断し、工程ごとのスキル(issue-refine / issue-implement / issue-plan)を呼ぶので、人間はどのスキルを呼ぶか考えなくてよい。`/project-moderate` で「あなたの番」を確認、`/project-moderate run` で自動で進める(`/loop /project-moderate run` で定期実行)。
 disable-model-invocation: true
 argument-hint: "[run | <ISSUE番号> | setup | roadmap | sprint | tidy | 起票したい内容]"
 ---
@@ -13,7 +13,7 @@ Claude は状態を読んで次の一手を決め、工程のスキルを呼ぶ�
 | 工程のスキル | 担当 |
 |---|---|
 | `issue-refine` | 調査待ち → 判断待ち・承認待ち。判断待ちへの回答の反映 |
-| `issue-implement` | 実装待ち・修正待ち → マージ待ち(テスト駆動、並列の評価、PR) |
+| `issue-implement` | 実装待ち・修正待ち → マージ待ち(テストの先行とレビュー、並列の評価、PR) |
 | `issue-plan` | ロードマップ、スプリントの区切りの対話、コードの定期点検 |
 
 工程のスキルは `Skill` ツールで、ISSUE 番号などを引数にして呼ぶ。どれも単独でも動き、
